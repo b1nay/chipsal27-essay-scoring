@@ -108,3 +108,20 @@ If there are any questions related to the competition, please contact the organi
 ## References
 
 * Thapa, S., Rauniyar, K., Shiwakoti, S., Adhikari, S., Rashid, J., Kim, J., & Naseem, U. (2025). Agentic AI Framework for Low-Resource Essay Evaluation via Scoring, Explanation, and Debate. In *Proceedings of the 2025 IEEE International Conference on Big Data (BigData)*. DOI: [10.1109/BIGDATA66926.2025.11402339](https://doi.org/10.1109/BIGDATA66926.2025.11402339)
+
+## Baseline system (this repo)
+
+Data is not committed. Put `train.csv`, `eval.csv` (and later `test.csv`) in `~/data` or set `NESA_DATA`.
+
+```
+pip install -r requirements.txt
+cd src
+python run_classical.py              # all classical methods, repeated stratified CV -> results/cv_results.jsonl
+python predict.py ens_classical eval # fit on all train, write submissions/eval_ens_classical/{predictions.csv,submission.zip}
+python run_transformer.py embed xlm-roberta-base   # needs Hugging Face access
+```
+
+CV protocol: 5x repeated stratified 5-fold (seed 42). "Nested thresholds" means the 9 cut points that
+map continuous scores to 1..10 are fitted on inner-fold OOF predictions of the training part only, so the
+reported QWK has no threshold leakage. QWK uses fixed labels 1..10 (fast numpy implementation, checked
+against sklearn). Results per method: `results/cv_table.md`.
