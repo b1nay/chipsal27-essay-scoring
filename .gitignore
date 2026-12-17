@@ -1,0 +1,6 @@
+data/
+*.csv
+!sample_submission.csv
+!submissions/**/predictions.csv
+results/*.npy
+__pycache__/
