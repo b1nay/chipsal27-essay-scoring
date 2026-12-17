@@ -6,3 +6,7 @@ lightgbm
 # transformer baselines only:
 torch
 transformers
+spylls          # hunspell spell-check feature (features2.py)
+catboost
+# embeddings / fine-tuning (embed.py, finetune.py):
+llama-cpp-python
