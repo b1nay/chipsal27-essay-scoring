@@ -109,6 +109,26 @@ If there are any questions related to the competition, please contact the organi
 
 * Thapa, S., Rauniyar, K., Shiwakoti, S., Adhikari, S., Rashid, J., Kim, J., & Naseem, U. (2025). Agentic AI Framework for Low-Resource Essay Evaluation via Scoring, Explanation, and Debate. In *Proceedings of the 2025 IEEE International Conference on Big Data (BigData)*. DOI: [10.1109/BIGDATA66926.2025.11402339](https://doi.org/10.1109/BIGDATA66926.2025.11402339)
 
+## Versions (this repo)
+
+Each version lives in its own folder under `versions/`, named `v<N>_<score>_<method>`, and has a git tag with the same score. `qwk` is the Codabench **eval-set** QWK (72 essays); `cv` is cross-validation on train only. On 72 essays, differences under about 0.015 are within noise.
+
+| Version | Score | Method | Folder | Tag |
+|---|---|---|---|---|
+| v1 | CV 0.913 | Classical feature ensemble (ridge, SVR, LightGBM, char TF-IDF) | [versions/v1_cv-0.913_classical-ensemble](versions/v1_cv-0.913_classical-ensemble) | `v1-cv0.913` |
+| v2 | eval 0.9129 | Stack: GPR on features + fine-tuned XLM-R large + char TF-IDF (Colab) | [versions/v2_qwk-0.9129_stacked-pipeline](versions/v2_qwk-0.9129_stacked-pipeline) | `v2-qwk0.9129` |
+| v3 | eval 0.9153 | blend4: GPR, LightGBM, TF-IDF, ordinal (CPU) | [versions/v3_qwk-0.9153_blend4](versions/v3_qwk-0.9153_blend4) | `v3-qwk0.9153` |
+| v4 | eval 0.9165 | Multi-head XLM-R large + feature stack (Colab) | [versions/v4_qwk-0.9165_multihead-xlmr](versions/v4_qwk-0.9165_multihead-xlmr) | `v4-qwk0.9165` |
+| **v5** | **eval 0.9175** | Multi-head XLM-R, 3 seeds, retuned losses (**current best**) | [versions/v5_qwk-0.9175_multihead-xlmr-3seed](versions/v5_qwk-0.9175_multihead-xlmr-3seed) | `v5-qwk0.9175` |
+
+Experiments that were not submitted:
+
+| Experiment | Score | Folder |
+|---|---|---|
+| Open-LLM judge (Qwen3-8B) + LLM embeddings | stack CV 0.9148 (0.9158 without it) | [experiments/llm-judge_cv-0.9148](experiments/llm-judge_cv-0.9148) |
+
+To add a version: create `versions/v<N>_qwk-<score>_<method>/` with the notebook or command and a short README, add a row above, and tag the commit `v<N>-qwk<score>`.
+
 ## Baseline system (this repo)
 
 Data is not committed. Put `train.csv`, `eval.csv` (and later `test.csv`) in `~/data` or set `NESA_DATA`.

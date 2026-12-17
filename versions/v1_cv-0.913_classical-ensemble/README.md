@@ -1,6 +1,6 @@
 # v1: classical feature ensemble (CV QWK 0.913)
 
-**Score:** 0.913 ± 0.016 QWK in 5x repeated stratified 5-fold CV on train (nested thresholds). Submitted to the Codabench eval phase as the first baseline; it is a cross-validation number, not a leaderboard number.
+**Score:** 0.913 ± 0.016 QWK in 5x repeated stratified 5-fold CV on train (nested thresholds). This is a cross-validation number: no Codabench eval score was recorded for this version.
 
 **Model:** ensemble of feature ridge, SVR, LightGBM and character TF-IDF + features, with QWK cut points fitted on inner-fold OOF predictions. Length alone already reaches 0.890.
 
